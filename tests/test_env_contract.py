@@ -98,10 +98,10 @@ class EnvContract(unittest.TestCase):
             self.assertNotEqual(errors(broken, self.schema), [])
 
     def test_readme_example_is_the_document(self):
-        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "docs", "reference.md"), encoding="utf-8") as f:
             readme = f.read()
         m = re.search(r"<!-- env-json-example -->\n```json\n(.*?)\n```", readme, re.S)
-        self.assertIsNotNone(m, "README.md has no env JSON example block")
+        self.assertIsNotNone(m, "docs/reference.md has no env JSON example block")
         example = json.loads(m.group(1))
         self.assertValid(example)
         self.assertEqual(example, document(MAILTESTENV_STATE=example["state_dir"]))
